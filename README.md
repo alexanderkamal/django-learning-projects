@@ -7,7 +7,7 @@ Two projects I built while learning Django and Django REST Framework (DRF), most
 | [`studybud/`](studybud) | A server-rendered study-room app where users create rooms by topic and chat in them | Django 6, Django templates, SQLite |
 | [`drf-products-api/`](drf-products-api) | A small CRUD REST API for a `Product` model, plus Python scripts that call it | Django 6, Django REST Framework, SQLite, `requests` |
 
-Built between December 2025 and May 2026.
+Built at the end of 2025
 
 ---
 
