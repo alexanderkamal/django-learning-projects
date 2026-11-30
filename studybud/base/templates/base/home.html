@@ -1,0 +1,27 @@
+{% extends 'main.html' %}
+
+{% block content %}
+
+<style>
+.home-container{
+    display: grid;
+    grid-template-columns: 0.5fr 3fr 1fr;
+}
+</style>
+
+
+<div class="home-container">
+
+<div>
+    {% include 'base/topics_component.html' %}
+</div>
+
+<div>
+    {% include 'base/feed_component.html' %}
+</div>
+<div>
+    {% include 'base/recent_activity_component.html' %}
+</div>
+
+</div>
+{% endblock content %}

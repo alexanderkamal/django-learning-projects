@@ -1,0 +1,38 @@
+<style>
+    .rooms-header{
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.room-content{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+</style>
+
+<div class="rooms-header">
+    <h5>{{rooms_count}} Rooms Avaiable</h5>
+    <h3><a href="{% url 'create-room' %}" >Create Room</a> </h3> <br>
+    </div>
+    {% for room in rooms %}
+        <div>
+            <!-- <h5>{{room.id}} -- <a href="/room/{{room.id}}">  {{room.name}}  </a> </h5> --> 
+             <a href="{% url 'user-profile' room.host.id %}">@{{room.host.username}}</a>
+             <!--in the above we are accessing link by url but what if we want to change url
+             we would need to change url in everywhere we are accessing this template
+             and that's why we specify name inside every url in urls.py
+             the upcoming one, is accessing the url by it's name-->
+            
+            <div class="room-content">
+            {{room.id}} -- <a href="{% url 'room' room.id %}"> <h3>{{room.name}} </h3>   </a> 
+            {% if request.user.is_authenticated and request.user == room.host %}
+            <a href="{%url 'update-room' room.id %}" style="margin-left: 20px;"> Edit Room </a>
+            <a href="{%url 'delete-room' room.id %}" style="margin-left: 20px;"> Delete Room </a>
+            {% endif %}
+            </div>
+             <small>{{room.topic.name}}</small>
+             <hr>
+        </div>
+    {% endfor %}

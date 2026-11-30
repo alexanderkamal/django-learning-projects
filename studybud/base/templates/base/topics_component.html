@@ -1,0 +1,8 @@
+<h3>filter by topics</h3>
+    <a href="{% url 'home' %}">All Topics</a>
+    <br>
+        {% for topic in topics %}
+            <div>
+                <a href="{% url 'home' %}?topic={{topic.name}}&search={{search}}">{{topic.name}}</a>
+            </div>
+        {% endfor %}

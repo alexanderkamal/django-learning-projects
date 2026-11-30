@@ -1,0 +1,37 @@
+<style>
+.recent-activity-section {
+        border: 1px solid #ccc;
+        padding: 16px;
+        border-radius: 8px;
+        height: fit-content;
+        max-height: 600px;  /*set a maximum height*/
+        overflow-y: auto;         /* vertical scroll only*/
+        overflow-x: hidden;
+        margin-left: 10px;
+    }
+</style>
+<div class="recent-activity-section">
+    <h3>Recent Activity</h3>
+    {% if not request.user.is_authenticated %}
+        <p>{{login_encourage}}</p>
+    {% else %}
+    {% for message in room_messages %}
+        <div>
+            <a href = "{% url 'user-profile' message.user.id %}">@{{message.user.username}}</a>
+            <span> {{message.updated|timesince}} ago </span> <br>
+            <span> in <a href="{% url 'room' message.room.id %}">{{message.room.name}}</a></span>
+            {% if message.body == "🗑️ message deleted by user 🗑️" %}
+                <em>{{message.user}} deleted message 🗑️</em>
+            {% else %}
+                <p>{{message}}
+                {% if message.body|length > 50 %}
+                ...
+                    <a href="{% url 'room' message.room.id %}">Read more...</a>
+                {% endif %} </p>
+            {% endif %}
+
+            <hr>
+        </div>
+    {% endfor %}
+    {% endif %}
+</div>

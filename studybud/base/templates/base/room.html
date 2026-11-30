@@ -1,0 +1,112 @@
+{% extends 'main.html' %} {% block content %}
+
+<style>
+  .message-header {
+    display: grid;
+    grid-template-columns: 180px auto;
+    margin-bottom: 16px;
+  }
+  .message-body {
+    margin-left: 20px;
+    margin-bottom: 24px;
+  }
+  .itemname-desc {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    font-size: xx-large;
+    font-style: bold;
+  }
+    .room-container {
+        display: grid;
+        grid-template-columns: 3fr 1fr;
+        gap: 40px;
+    }
+
+    .users-section {
+        border: 1px solid #ccc;
+        padding: 16px;
+        border-radius: 8px;
+        height: fit-content;
+    }
+
+    .host-section {
+        margin-bottom: 35px;
+    }
+
+</style>
+<div class="room-container">
+  <div>
+
+    <div class="itemname-desc">
+      <span>Room:</span>
+      <span>{{room.name}}</span>
+    </div>
+
+    <div class="itemname-desc">
+      <span style="font-size: large; margin-top: 10px">Room description:</span>
+      <span style="font-size: large; margin-top: 10px"
+        >{{room.description}}</span
+      >
+    </div>
+
+    <br />
+
+    <p>Room Conversation:</p>
+
+    <hr />
+    {% for message in room_messages %}
+    <div class="message-header">
+      <span>@{{message.user.username}} </span>
+      <span> {{message.created|timesince}} ago </span>
+      {% if request.user.is_authenticated and request.user == message.user %}
+      <a href="{% url 'delete-message' message.id %}">delete</a>
+      {% endif %}
+    </div>
+    <div class="message-body">
+      <p>{{message.body}}</p>
+    </div>
+    <hr />
+    {% empty %}
+    <!-- this is executed if there are no messages in the for loop, this is a django feature (django template language) not a python code, this is executed after for loop if the loop has no items  -->
+    <h3>No messages in this room yet. Be the first one to post!</h3>
+    <hr />
+    {% endfor %}
+    <div class="message-form">
+      <form method="POST">
+        {% csrf_token %}
+        <label>Post a message</label><br />
+        <textarea
+          name="post-message-body"
+          cols="60"
+          rows="6"
+          placeholder="Type your message here..."
+          required
+        ></textarea
+        ><br />
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="users-section">
+    <div class="host-section">
+    <h3>Host</h3>
+    <hr/>
+    <span>@{{room.host.username}}</span>
+    </div>
+
+    <div>
+    <h3>Participants</h3>
+    <hr>
+    {% for participant in participants %}
+    <div>
+      <a href = "{% url 'user-profile' participant.id %}">@{{participant.username}}</a>
+    </div>
+    {% empty %}
+    <h4>No participants yet.</h4>
+    {% endfor %}
+    </div>
+  </div>
+
+</div>
+{% endblock content %}
